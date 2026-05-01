@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#020617;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* BOX */
+.container{
+background:#111;
+padding:25px;
+border-radius:15px;
+width:320px;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+/* INPUT */
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:8px;
+border:none;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:#22c55e;
+border:none;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* SUCCESS */
+.success{
+display:none;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="checkoutBox">
+
+<h2>Checkout</h2>
+
+<h3>Order Summary</h3>
+<p>Total: ₹<span id="total">1500</span></p>
+
+<h3>Payment Method</h3>
+
+<select id="method">
+<option value="card">Card</option>
+<option value="upi">UPI</option>
+</select>
+
+<div id="cardBox">
+<input placeholder="Card Number">
+<input placeholder="Expiry (MM/YY)">
+<input placeholder="CVV">
+</div>
+
+<div id="upiBox" style="display:none;">
+<input placeholder="Enter UPI ID (demo@upi)">
+</div>
+
+<button onclick="pay()">Pay Now</button>
+
+</div>
+
+<!-- SUCCESS SCREEN -->
+<div class="container success" id="successBox">
+<h2>✅ Payment Successful</h2>
+<p>Your order has been placed!</p>
+<button onclick="goHome()">Go Back</button>
+</div>
+
+<script>
+
+/* SWITCH METHOD */
+document.getElementById("method").addEventListener("change",e=>{
+if(e.target.value==="upi"){
+document.getElementById("cardBox").style.display="none";
+document.getElementById("upiBox").style.display="block";
+}else{
+document.getElementById("cardBox").style.display="block";
+document.getElementById("upiBox").style.display="none";
+}
+});
+
+/* FAKE PAYMENT */
+function pay(){
+document.getElementById("checkoutBox").style.display="none";
+document.getElementById("successBox").style.display="block";
+
+/* SAVE ORDER */
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+orders.push({
+date:new Date().toLocaleString(),
+total:document.getElementById("total").innerText
+});
+localStorage.setItem("orders", JSON.stringify(orders));
+}
+
+/* BACK */
+function goHome(){
+window.location.href="index.html";
+}
+
+</script>
+
+</body>
+</html>
